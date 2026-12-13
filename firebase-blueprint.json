@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Public portfolio profile and contact details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 150 },
+        "eyebrow": { "type": "string", "maxLength": 150 },
+        "headline": { "type": "string", "maxLength": 300 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "location": { "type": "string", "maxLength": 150 },
+        "availability": { "type": "string", "maxLength": 100 },
+        "timeframe": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "github": { "type": "string", "maxLength": 300 },
+        "linkedin": { "type": "string", "maxLength": 300 },
+        "youtube": { "type": "string", "maxLength": 300 },
+        "college": { "type": "string", "maxLength": 200 },
+        "degree": { "type": "string", "maxLength": 200 },
+        "graduationYear": { "type": "string", "maxLength": 50 },
+        "portrait": { "type": "string", "maxLength": 500000 },
+        "avatar": { "type": "string", "maxLength": 500000 },
+        "updatedAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["name", "role", "email"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Portfolio site configuration, theme defaults, and SEO",
+      "type": "object",
+      "properties": {
+        "defaultTheme": { "type": "string", "enum": ["light", "dark"] },
+        "marqueeItems": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 200 },
+        "seoDescription": { "type": "string", "maxLength": 500 },
+        "ogImage": { "type": "string", "maxLength": 1000 },
+        "resumeStatus": { "type": "string", "maxLength": 50 },
+        "lastUpdated": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["defaultTheme", "seoTitle"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Showcase portfolio project entity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "number": { "type": "string", "maxLength": 10 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "maxLength": 100 },
+        "year": { "type": "string", "maxLength": 20 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "impact": { "type": "string", "maxLength": 1000 },
+        "architecture": { "type": "string", "maxLength": 2000 },
+        "stack": { "type": "array" },
+        "client": { "type": "string", "maxLength": 200 },
+        "liveUrl": { "type": "string", "maxLength": 1000 },
+        "githubUrl": { "type": "string", "maxLength": 1000 },
+        "featured": { "type": "boolean" },
+        "previewImage": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "title", "category"]
+    },
+    "SkillCategory": {
+      "title": "SkillCategory",
+      "description": "Technical skills categorized by discipline",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "iconName": { "type": "string", "maxLength": 100 },
+        "skills": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "name"]
+    },
+    "TimelineItem": {
+      "title": "TimelineItem",
+      "description": "Chronological career and education milestone",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "period": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 200 },
+        "organization": { "type": "string", "maxLength": 200 },
+        "location": { "type": "string", "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "badge": { "type": "string", "maxLength": 100 },
+        "details": { "type": "string", "maxLength": 3000 },
+        "achievements": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "period", "role", "organization"]
+    },
+    "Certification": {
+      "title": "Certification",
+      "description": "Professional certificate or credential",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "number": { "type": "string", "maxLength": 10 },
+        "title": { "type": "string", "maxLength": 250 },
+        "issuer": { "type": "string", "maxLength": 200 },
+        "issueDate": { "type": "string", "maxLength": 100 },
+        "expiryDate": { "type": "string", "maxLength": 100 },
+        "credentialId": { "type": "string", "maxLength": 150 },
+        "credentialUrl": { "type": "string", "maxLength": 1000 },
+        "verificationStatus": { "type": "string", "maxLength": 50 },
+        "skills": { "type": "array" },
+        "category": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "title", "issuer"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact and inquiry message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 5000 },
+        "timestamp": { "type": "string", "maxLength": 100 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "PortraitPreset": {
+      "title": "PortraitPreset",
+      "description": "Curated avatar and photo preset selection",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "badge": { "type": "string", "maxLength": 100 },
+        "path": { "type": "string", "maxLength": 1000 },
+        "description": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "name", "path"]
+    },
+    "Analytics": {
+      "title": "Analytics",
+      "description": "Site view counter and visitor metrics",
+      "type": "object",
+      "properties": {
+        "views": { "type": "number" },
+        "lastUpdated": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["views"]
+    }
+  },
+  "firestore": {
+    "/portfolio/{configDoc}": {
+      "schema": "Settings",
+      "description": "Singleton configuration documents including profile, settings, and analytics"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Portfolio work showcase projects"
+    },
+    "/skills/{categoryId}": {
+      "schema": "SkillCategory",
+      "description": "Technical skill classifications and tags"
+    },
+    "/timeline/{itemId}": {
+      "schema": "TimelineItem",
+      "description": "Career and education timeline records"
+    },
+    "/certifications/{certId}": {
+      "schema": "Certification",
+      "description": "Certifications and verified credentials"
+    },
+    "/messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Visitor contact submissions and inquiries"
+    },
+    "/portraitPresets/{presetId}": {
+      "schema": "PortraitPreset",
+      "description": "Available studio portrait image presets"
+    }
+  }
+}

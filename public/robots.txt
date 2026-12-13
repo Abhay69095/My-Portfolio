@@ -1,0 +1,7 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+Disallow: /#admin
+
+# Canonical XML Sitemap
+Sitemap: https://ais-pre-x3itvgdynwcjylywbcnruz-385936296599.asia-east1.run.app/sitemap.xml

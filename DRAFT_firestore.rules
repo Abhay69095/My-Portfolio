@@ -1,0 +1,89 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'sononeabhay6@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'message']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 150 &&
+             data.email is string && data.email.size() > 0 && data.email.size() <= 200 &&
+             data.message is string && data.message.size() > 0 && data.message.size() <= 5000;
+    }
+
+    // Portfolio singleton documents (profile, settings, analytics)
+    match /portfolio/{configDoc} {
+      allow read: if true;
+      allow write: if isAdmin() || (configDoc == 'analytics' && incoming().views is number);
+    }
+
+    // Projects collection
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // Skills collection
+    match /skills/{categoryId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    // Timeline milestones
+    match /timeline/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // Certifications
+    match /certifications/{certId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(certId);
+    }
+
+    // Portrait image presets
+    match /portraitPresets/{presetId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(presetId);
+    }
+
+    // Visitor inquiries & contact messages
+    match /messages/{messageId} {
+      allow read: if isAdmin();
+      allow create: if isValidId(messageId) && isValidMessage(incoming());
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin role verification
+    match /admins/{adminId} {
+      allow read: if isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow write: if false;
+    }
+  }
+}

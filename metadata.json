@@ -1,0 +1,8 @@
+{
+  "name": "abhayportfolio",
+  "description": "Portfolio of Abhay Sonone — Web Developer and SAP ABAP / S/4HANA developer building modern digital products and enterprise applications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
